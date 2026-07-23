@@ -2,6 +2,7 @@
 .idea
 *.xpi
 *.zip
+!eclipse-dark-mode-*.zip
 .DS_Store
 node_modules
 web-ext-artifacts
