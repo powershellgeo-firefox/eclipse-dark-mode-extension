@@ -1,44 +1,29 @@
 {
-  "manifest_version": 2,
-  "name": "Dark Background and Light Text",
-  "version": "0.7.6",
-  "description": "Makes every page to have light text on dark background (exact colors are customizable)",
-  "icons": {
-    "48": "icons/icon48.png"
-  },
-  "applications": {
+  "manifest_version": 3,
+  "name": "Eclipse Dark Mode",
+  "version": "1.0.0",
+  "description": "Proportional dark mode for every page — Eclipse scans and rewrites site colors in proportion to their original lightness, preserving depth. Plus Plain, Inverse, and per-site memory.",
+  "author": "Eclipse Dark Mode contributors",
+  "homepage_url": "https://github.com/powershellgeo-firefox/eclipse-dark-mode-extension",
+
+  "browser_specific_settings": {
     "gecko": {
-      "id": "jid1-QoFqdK4qzUfGWQ@jetpack"
+      "id": "eclipse-dark-mode@powershellgeo-firefox",
+      "strict_min_version": "115.0"
     }
   },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "run_at": "document_start",
-      "match_about_blank": true,
-      "all_frames": true
-    }
-  ],
-  "background": {
-    "scripts": ["background.js"]
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "24": "icons/icon24.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "64": "icons/icon64.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
   },
-  "commands": {
-    "global_toggle_hotkey": {
-      "suggested_key": {
-        "default": "F2"
-      },
-      "description": "Toggle enabled globally"
-    },
-    "tab_toggle_hotkey": {
-      "suggested_key": {
-        "default": "Ctrl+Alt+D"
-      },
-      "description": "Toggle enabled for current tab"
-    }
-  },
-  "browser_action": {
-    "browser_style": false,
+
+  "action": {
     "default_icon": {
       "16": "icons/icon16.png",
       "24": "icons/icon24.png",
@@ -46,20 +31,38 @@
       "48": "icons/icon48.png",
       "64": "icons/icon64.png"
     },
-    "default_title": "Dark Background and Light Text",
-    "default_popup": "ui/configure-for-current-tab-panel.html"
+    "default_title": "Eclipse Dark Mode",
+    "default_popup": "popup/popup.html"
   },
+
+  "background": {
+    "scripts": ["background/background.js"]
+  },
+
   "options_ui": {
-    "page": "ui/preferences.html",
-    "browser_style": false,
+    "page": "settings/settings.html",
     "open_in_tab": true
   },
-  "permissions": [
-    "<all_urls>",
-    "tabs",
-    "storage",
-    "browserSettings",
-    "webRequest",
-    "webRequestBlocking"
-  ]
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/lib-constants.js",
+        "content/lib-colors.js",
+        "content/lib-overlay.js",
+        "content/lib-storage.js",
+        "content/mode-eclipse.js",
+        "content/mode-plain.js",
+        "content/mode-inverse.js",
+        "content/content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"]
 }

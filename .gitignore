@@ -1,6 +1,7 @@
 .directory
 .idea
 *.xpi
+*.zip
 .DS_Store
 node_modules
 web-ext-artifacts
@@ -13,3 +14,5 @@ dist
 *#
 .nyc_output/
 coverage/
+last-coverage-summary.json -merge
+package-lock.json -merge -diff

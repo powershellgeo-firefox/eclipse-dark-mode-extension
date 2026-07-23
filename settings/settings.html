@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!--
+  Eclipse Dark Mode — main settings page.
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+  Derived from "Dark Background and Light Text" by Mikhail Khvoinitsky
+  (https://github.com/m-khvoinitsky/dark-background-light-text-extension),
+  licensed under the MPL-2.0. This derivative remains under the MPL-2.0.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eclipse Dark Mode — Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <img src="../icons/icon48.png" alt="" width="28" height="28" />
+        <h1>Eclipse Dark Mode</h1>
+      </div>
+      <p class="tagline">Proportional dark mode for every page.</p>
+    </header>
+
+    <main class="container">
+      <!-- a. Default Mode -->
+      <section class="card">
+        <h2>Default Mode</h2>
+        <p class="desc">Applied to every site that has no per-site override.</p>
+        <div class="field-row">
+          <label for="default-mode" class="visually-hidden">Default mode</label>
+          <select id="default-mode" class="select"></select>
+        </div>
+      </section>
+
+      <!-- b. Color Settings -->
+      <section class="card">
+        <h2>Color Settings</h2>
+        <p class="desc">Colors are used directly by Eclipse and Plain; Inverse uses their inverses.</p>
+        <div class="preset-row" id="preset-row"></div>
+        <div class="colors-grid" id="colors-grid"></div>
+      </section>
+
+      <!-- c. Per-Site Configurations -->
+      <section class="card">
+        <div class="card-head">
+          <h2>Per-Site Configurations</h2>
+          <div class="csv-actions">
+            <button id="export-csv" class="btn btn-ghost">Export CSV</button>
+            <label class="btn btn-ghost" for="import-csv">Import CSV</label>
+            <input id="import-csv" type="file" accept=".csv,text/csv" hidden />
+          </div>
+        </div>
+        <div id="sites-list" class="sites-list"></div>
+        <p id="csv-status" class="csv-status" role="status"></p>
+      </section>
+
+      <!-- d. Reset -->
+      <section class="card danger-card">
+        <h2>Reset All Settings</h2>
+        <p class="desc">Restore default mode, colors, and clear all per-site configurations.</p>
+        <button id="reset-btn" class="btn btn-danger">Reset all settings…</button>
+      </section>
+
+      <p class="footer-note">
+        Eclipse Dark Mode is open-source under the MPL-2.0, a derivative of
+        “Dark Background and Light Text” by Mikhail Khvoinitsky.
+      </p>
+    </main>
+
+    <!-- Reset confirmation dialog -->
+    <div id="reset-dialog" class="dialog-overlay" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+        <h3 id="reset-title">Reset all settings?</h3>
+        <p>This will restore the defaults (Disable mode, Total palette) and remove every saved site. This cannot be undone.</p>
+        <div class="dialog-actions">
+          <button id="reset-yes" class="btn btn-danger">Yes, reset</button>
+          <button id="reset-no" class="btn btn-primary">No</button>
+          <button id="reset-unsure" class="btn btn-ghost">I’m not sure</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../content/lib-constants.js"></script>
+    <script src="../content/lib-colors.js"></script>
+    <script src="../content/lib-storage.js"></script>
+    <script src="settings.js"></script>
+  </body>
+</html>
